@@ -1,6 +1,6 @@
 ## Event Driven File IO module
 
-Library with these facilities 
+Facilities include
 
 1. Thread Pool
 2. Event driven and asynchronous FILE IO
