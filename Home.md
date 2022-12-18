@@ -8,4 +8,5 @@ Facilities include
 4. Lock free (Wait free in case of enqueue) data structures, stack and queue
 5. base64 encode/decode and hex encode/decode functions
 
-[evlua](https://github.com/Tekenlight/.github/wiki/evlua)
+---
+[../evlua](https://github.com/Tekenlight/.github/wiki/evlua)
