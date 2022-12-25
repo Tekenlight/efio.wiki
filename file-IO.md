@@ -44,3 +44,32 @@ A caller is expected to open the file and pass the file descriptor to do any fur
 
 A closed fd can be reused/reallocated by the library for some other file in the future.
 
+## efio library:
+
+### void ef_init();
+Initializes the File IO subsystem within a process
+It starts a thread which will be responsible for, handling
+1. incoming requests
+2. Events of completed IO tasks
+
+The notification function pointer is passed as an input to this function.
+If the argument is passed as null. No notification will be available.
+Instead the caller thread will have to poll to find the completion status.
+
+The module is expected to be a singleton for the entire process.
+
+### void ef_set_cb_func(ef_notification_f_type cb_func, void * cb_data);
+The caller can set a function to be called back whenever any of the asynchrronous activites
+gets completed.
+
+This function takes 2 parameters, ef_notification_f_type cb_func the function to be called back 
+and void * cb_data, the contextual data needed to process  the call back.
+
+The notification function pointer is passed as an input to this function.
+If the argument is passed as null. No notification will be available.
+Instead the caller thread will have to poll to find the completion status.
+
+The module is expected to be a singleton for the entire process.
+
+### void ef_unset_cb_func();
+Makes NULL the callback function set using the function ***ef_set_cb_func*** above
