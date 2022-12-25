@@ -2,9 +2,10 @@
 
 Facilities include
 
-1. Thread Pool
-2. Event driven and asynchronous FILE IO
-3. Lock free synchronization artifacts
-4. Lock free (Wait free in case of enqueue) data structures, stack and queue
-5. base64 encode/decode and hex encode/decode functions
+1. [Thread Pool]()
+2. [Event driven and asynchronous FILE IO](https://github.com/Tekenlight/efio/wiki/file-IO)
+3. [Lock free synchronization artifacts](https://github.com/Tekenlight/efio/wiki/Sync-artifacts)
+4. [Lock free (Wait free in case of enqueue) data structures, stack and queue](https://github.com/Tekenlight/efio/wiki/data-structures)
+5. [base64 encode/decode and hex encode/decode functions](https://github.com/Tekenlight/efio/wiki/Utils)
+6. [General utils init functions](https://github.com/Tekenlight/efio/wiki/evglobals)
 
