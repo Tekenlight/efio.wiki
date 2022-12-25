@@ -46,6 +46,8 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 
 ## efio library:
 
+#include <ef_io.h>
+
 ### void ef_init();
 Initializes the File IO subsystem within a process
 It starts a thread which will be responsible for, handling
