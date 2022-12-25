@@ -62,7 +62,7 @@ clockid_t clock_id
 					   clock that tracks the amount of CPU (in user- or kernel-mode) used by the calling thread.
 
 
-	RETURN:
+RETURN:
 	Non zero value indicates success and the clock time in nanoseconds
 	When zero is returned appropriate error is set in errno
 
