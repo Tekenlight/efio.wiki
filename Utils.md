@@ -7,33 +7,33 @@ Can be refactored in the future as a separate library along with many such utili
 ## Single precistionfloatint point and double precision floating point related functions
 
 ### float max_float()
-DESCRIPTION: returns the maximum value of a float
+	DESCRIPTION: returns the maximum value of a float
 
 ### double max_double()
-DESCRIPTION: returns the maximum value of a double
+	DESCRIPTION: returns the maximum value of a double
 
 ### long double max_long_double()
-DESCRIPTION: returns the maximum value of a long double
+	DESCRIPTION: returns the maximum value of a long double
 
 ### int isfloat_nan(float f)
-DESCRIPTION: returns 1 if the input float is not a number
-INPUT:
-	float f
+	DESCRIPTION: returns 1 if the input float is not a number
+	INPUT:
+		float f
 
 ### int isfloat_inf(float f)
-DESCRIPTION: returns 1 if the input float is infinity
-INPUT:
-	float f
+	DESCRIPTION: returns 1 if the input float is infinity
+	INPUT:
+		float f
 
 ### int isdouble_nan(double d)
-DESCRIPTION: returns 1 if the input double is not a number
-INPUT:
-	double d
+	DESCRIPTION: returns 1 if the input double is not a number
+	INPUT:
+		double d
 
 ### int isdouble_inf(double d)
-DESCRIPTION: returns 1 if the input double is infinity
-INPUT:
-	double d
+	DESCRIPTION: returns 1 if the input double is infinity
+	INPUT:
+		double d
 
 
 ## Encoding and decoding functions
