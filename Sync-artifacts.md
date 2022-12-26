@@ -6,7 +6,6 @@ The set of functions listed here are intended for such situations, where it is n
 The implementation of sync in these functions is achieved through usage of std atomic operations.
 
 ## Read write lock
-
 A read-write lock is an artifact that allows more than one threads to hold a read lock, while allowing one and only one thread to hold the write lock. Also while one thread is holding write lock, any other thread will not be able to acquire read lock.
 
 ***typedef struct ev_rwlock_s* ev_rwlock_type;***
@@ -81,3 +80,66 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 		0 indicating successful acquisition of lock
 	int ev_rwlock_wrunlock(ev_rwlock_type s);
 
+## Spin lock
+Implementation of mutual exchange through usage of std atomic variable and by using busy wait
+
+### spin_lock_p_type create_spin_lock(ev_rwlock_type s);
+	DESCRIPTION:
+		Allocates and initializes a new spin-lock artifact
+
+	INPUT:
+		void
+
+	RETURN:
+		spin_lock_p_type : A new spin-lock artifact.
+
+### void destroy_spin_lock(spin_lock_p_type s);
+	DESCRIPTION:
+		Clears up and frees a previously created spin-lock.
+
+	INPUT:
+		spin_lock_p_type s : A lock that has been previously created using create_spin_lock
+
+	RETURN:
+		void
+
+### int ev_spin_try_lock(spin_lock_p_type s);
+	DESCRIPTION:
+		Sets the spin-lock structure as locked.
+		It will not be possible for another thread to lock while one thread has
+		locked the structure.
+		
+		The operation does not spin while the lock is unavailable, instead it returns
+		immediately.
+
+	INPUT:
+		spin_lock_p_type s: An spin-lock artifact created through ***create_spin_lock***
+
+	RETURN:
+		0 indicating unsuccessful acquisition of lock
+		1 indicating successful acquisition of lock
+
+### void ev_spin_lock(spin_lock_p_type s);
+	DESCRIPTION:
+		Sets the spin-lock structure as locked.
+		It will not be possible for another thread to lock while one thread has
+		locked the structure.
+
+		The operation does not return while the lock is unavailable
+
+	INPUT:
+		spin_lock_p_type s: An spin-lock artifact created through ***create_spin_lock***
+
+	RETURN:
+		void
+
+### void ev_spin_unlock(spin_lock_p_type s);
+	DESCRIPTION:
+		Unsets the lock (releases the lock) in the given input spin-lock.
+
+	INPUT:
+		spin_lock_p_type s: An spin-lock artifact created through ***create_spin_lock***
+		and locked through either ev_spin_lock or ev_spin_try_lock
+
+	RETURN:
+		void
