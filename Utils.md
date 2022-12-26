@@ -4,6 +4,8 @@ These are intended for usage in lua to achieve respective functionalities not av
 Can be refactored in the future as a separate library along with many such utility functions
 
 
+## Single precistionfloatint point and double precision floating point related functions
+
 ### float max_float
 DESCRIPTION: returns the maximum value of a float
 
