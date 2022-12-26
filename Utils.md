@@ -39,7 +39,7 @@ Can be refactored in the future as a separate library along with many such utili
 ## Encoding and decoding functions
 
 ### unsigned char *hex_encode(const unsigned char *data,
-###                           size_t input_length, size_t *output_length)
+###							size_t input_length, size_t *output_length)
 	DESCRIPTION:
 		Encodes the given input binary data to HEX string format.
 		Memory needed for the returned string is allocated within and the calling functions is
