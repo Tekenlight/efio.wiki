@@ -17,22 +17,22 @@ Can be refactored in the future as a separate library along with many such utili
 
 ### int isfloat_nan(float f)
 	DESCRIPTION: returns 1 if the input float is not a number
-	INPUT:
+	ARGUMENTS:
 		float f
 
 ### int isfloat_inf(float f)
 	DESCRIPTION: returns 1 if the input float is infinity
-	INPUT:
+	ARGUMENTS:
 		float f
 
 ### int isdouble_nan(double d)
 	DESCRIPTION: returns 1 if the input double is not a number
-	INPUT:
+	ARGUMENTS:
 		double d
 
 ### int isdouble_inf(double d)
 	DESCRIPTION: returns 1 if the input double is infinity
-	INPUT:
+	ARGUMENTS:
 		double d
 
 
@@ -43,12 +43,12 @@ Can be refactored in the future as a separate library along with many such utili
 		Encodes the given input binary data to HEX string format.
 		Memory needed for the returned string is allocated within and the calling functions is
 		expected to free the memory.
-	INPUT:
+	PARAMETERS:
 		const unsigned char *data : binary data
 		size_t input_length       : size of the binary data
 		size_t *output_length     : pointer to variable of type size_t where the length of the output
 									buffer will be written
-	OUTPUT:
+	RETURN:
 		output_length
 		unsigned char *           : output buffer
 
@@ -57,12 +57,12 @@ Can be refactored in the future as a separate library along with many such utili
 		Decodes the input hex string
 		Memory needed for the returned binary data is allocated within and the calling functions is
 		expected to free the memory.
-	INPUT:
+	PARAMETERS:
 		const unsigned char *data : string data
 		size_t input_length       : size of the string data
 		size_t *output_length     : pointer to variable of type size_t where the length of the output
 									buffer will be written
-	OUTPUT:
+	RETURN:
 		output_length
 		unsigned char *           : output buffer
 
@@ -71,12 +71,12 @@ Can be refactored in the future as a separate library along with many such utili
 		Encodes the given input binary data to base64 string format.
 		Memory needed for the returned string is allocated within and the calling functions is
 		expected to free the memory.
-	INPUT:
+	PARAMETERS:
 		const unsigned char *data : binary data
 		size_t input_length       : size of the binary data
 		size_t *output_length     : pointer to variable of type size_t where the length of the output
 									buffer will be written
-	OUTPUT:
+	RETURN:
 		output_length
 		unsigned char *           : output buffer
 
@@ -85,12 +85,12 @@ Can be refactored in the future as a separate library along with many such utili
 		Decodes the input base64 encoded string
 		Memory needed for the returned binary data is allocated within and the calling functions is
 		expected to free the memory.
-	INPUT:
+	PARAMETERS:
 		const unsigned char *data : string data
 		size_t input_length       : size of the string data
 		size_t *output_length     : pointer to variable of type size_t where the length of the output
 									buffer will be written
-	OUTPUT:
+	RETURN:
 		output_length
 		unsigned char *           : output buffer
 

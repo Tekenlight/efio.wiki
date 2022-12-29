@@ -14,7 +14,7 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 ### ev_rwlock_type ev_rwlock_init(ev_rwlock_type s);
 	DESCRIPTION:
 		Allocates and initializes a new rw-lock artifact
-	INPUT:
+	ARGUMENTS:
 		void
 	RETURN:
 		ev_rwlock_type : A new rw-lock artifact.
@@ -22,7 +22,7 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 ### void ev_rwlock_destroy(ev_rwlock_type s);
 	DESCRIPTION:
 		Clears up and frees a previously created lock.
-	INPUT:
+	ARGUMENTS:
 		ev_rwlock_type s : A lock that has been previously created using ev_rwlock_init
 	RETURN:
 		void
@@ -36,7 +36,7 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 		Read lock cannot be obtained while another thread holds a write lock.
 		
 		The operation spins until the read lock is attained
-	INPUT:
+	ARGUMENTS:
 		ev_rwlock_type s: An rw-lock artifact created through ***ev_rwlock_init***
 	RETURN:
 		0 indicating successful acquisition of lock
@@ -48,7 +48,7 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 		If this is the last thread releasing the lock and if a thread is waiting for write lock
 		the waiting thread will acquire write lock after this operation.
 
-	INPUT:
+	ARGUMENTS:
 		ev_rwlock_type s: An rw-lock artifact created through ***ev_rwlock_init***
 	RETURN:
 		0 indicating successful acquisition of lock
@@ -62,7 +62,7 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 		from further acquiring read/write lock.
 
 		The operation spins until the read lock is attained
-	INPUT:
+	ARGUMENTS:
 		ev_rwlock_type s: An rw-lock artifact created through ***ev_rwlock_init***
 	RETURN:
 		0 indicating successful acquisition of lock
@@ -74,7 +74,7 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 		This will unblock other threads waiting to acquire read/write lock
 
 		The operation spins until the read lock is attained
-	INPUT:
+	ARGUMENTS:
 		ev_rwlock_type s: An rw-lock artifact created through ***ev_rwlock_init***
 	RETURN:
 		0 indicating successful acquisition of lock
@@ -87,7 +87,7 @@ Implementation of mutual exchange through usage of std atomic variable and by us
 	DESCRIPTION:
 		Allocates and initializes a new spin-lock artifact
 
-	INPUT:
+	ARGUMENTS:
 		void
 
 	RETURN:
@@ -97,7 +97,7 @@ Implementation of mutual exchange through usage of std atomic variable and by us
 	DESCRIPTION:
 		Clears up and frees a previously created spin-lock.
 
-	INPUT:
+	ARGUMENTS:
 		spin_lock_p_type s : A lock that has been previously created using create_spin_lock
 
 	RETURN:
@@ -112,7 +112,7 @@ Implementation of mutual exchange through usage of std atomic variable and by us
 		The operation does not spin while the lock is unavailable, instead it returns
 		immediately.
 
-	INPUT:
+	ARGUMENTS:
 		spin_lock_p_type s: An spin-lock artifact created through ***create_spin_lock***
 
 	RETURN:
@@ -127,7 +127,7 @@ Implementation of mutual exchange through usage of std atomic variable and by us
 
 		The operation does not return while the lock is unavailable
 
-	INPUT:
+	ARGUMENTS:
 		spin_lock_p_type s: An spin-lock artifact created through ***create_spin_lock***
 
 	RETURN:
@@ -137,7 +137,7 @@ Implementation of mutual exchange through usage of std atomic variable and by us
 	DESCRIPTION:
 		Unsets the lock (releases the lock) in the given input spin-lock.
 
-	INPUT:
+	ARGUMENTS:
 		spin_lock_p_type s: An spin-lock artifact created through ***create_spin_lock***
 		and locked through either ev_spin_lock or ev_spin_try_lock
 
@@ -158,7 +158,7 @@ typedef atomic_uintptr_t ev_mcs_lock_type;
 	DESCRIPTION:
 		Initializes the ev_mcs_lock_type input
 
-	INPUT:
+	ARGUMENTS:
 		ev_mcs_lock_type * p : lock variable
 
 	RETURN:
@@ -168,7 +168,7 @@ typedef atomic_uintptr_t ev_mcs_lock_type;
 	DESCRIPTION:
 		Relinquishes a previously acquired lock
 
-	INPUT:
+	ARGUMENTS:
 		ev_mcs_lock_type * : A lock that has been previously initialized using ***mcs_init***
 		void * access: The ticket (access) that was returned when *** mcs_get_access *** was called
 
@@ -183,7 +183,7 @@ typedef atomic_uintptr_t ev_mcs_lock_type;
 		
 		The operation does not return while the lock is unavailable
 
-	INPUT:
+	ARGUMENTS:
 		ev_mcs_lock_type *: AA lock that has been previously initialized using ***mcs_init***
 
 	RETURN:

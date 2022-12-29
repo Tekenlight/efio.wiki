@@ -27,7 +27,7 @@
 	DESCRIPTION:
 		Implementation of clock_gettime_nsec_np for linux and other non OSX systems
 
-	INPUT:
+	ARGUMENTS:
 	clockid_t clock_id
 
 		clock_id should be one of

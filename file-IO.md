@@ -36,7 +36,7 @@ The module can easily be integrated to an eventing library such as libev, throug
 queues. The eventing mechanism  is expected to implement a function pointer for signaling The event.
 
 If the function pointer is provided, the EF module will wake up the eventing mudule
-The inputs to the function  indicate which all files have become available for read and
+The parameters to the function  indicate which all files have become available for read and
 which all files have become available for write.
 
 The EF module identifies each opened file by its own index, equivalent of a file descriptor of the Unix kernel.
@@ -54,7 +54,7 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 	1. incoming requests
 	2. Events of completed IO tasks
 
-	The notification function pointer is passed as an input to this function.
+	The notification function pointer is passed as a parameter to this function.
 	If the argument is passed as null. No notification will be available.
 	Instead the caller thread will have to poll to find the completion status.
 
@@ -67,7 +67,7 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 	This function takes 2 parameters, ef_notification_f_type cb_func the function to be called back 
 	and void * cb_data, the contextual data needed to process  the call back.
 
-	The notification function pointer is passed as an input to this function.
+	The notification function pointer is passed as a parameter to this function.
 	If the argument is passed as null. No notification will be available.
 	Instead the caller thread will have to poll to find the completion status.
 
@@ -79,7 +79,7 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 ### int ef_open(const char * path, int oflag, ...);
 	Creates a handle to read or write data to a file. The handle is in the form of a file descriptor
 	This function registers a request from the calling thread with the IO subsystem to open
-	a file in secondary memory, pointed by the input parameter "path".
+	a file in secondary memory, pointed by the parameter "path".
 
 	path parameter is either an abolute path or path realtive to the current working directory.
 
@@ -180,7 +180,7 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 
 ### int ef_poll(int fd);
 	Poll and find out if the fd is ready for io operation.
-	The input to this function is a valid fd opened previously through ef_open and ef_open_status.
+	The argument to this function is a valid fd opened previously through ef_open and ef_open_status.
 
 	Return values:
 
@@ -197,7 +197,7 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 	The completed activity can be detected using ef_poll.
 
 ### int ef_close_status(int fd);
-	Poll and find out if the close operation initiated for the input fd is complete.
+	Poll and find out if the close operation initiated for the argument fd is complete.
 
 	Return values:
 
@@ -224,7 +224,7 @@ A closed fd can be reused/reallocated by the library for some other file in the 
 	If left unimplemented, the caller can find the status of the file, by calling
 	ef_poll.
 
-	The inputs are 
+	The arguments are 
 	1. int fd: for which some operation is completed.
 	2. int completed_oper: The code for the operation that is completed.
 	0 - open
