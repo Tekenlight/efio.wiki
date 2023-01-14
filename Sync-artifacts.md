@@ -10,7 +10,9 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 
 ***typedef struct ev_rwlock_s* ev_rwlock_type;***
 
-
+```
+#include <ev_rwlock.h>
+```
 ### ev_rwlock_type ev_rwlock_init(ev_rwlock_type s);
 	DESCRIPTION:
 		Allocates and initializes a new rw-lock artifact
@@ -83,6 +85,9 @@ A read-write lock is an artifact that allows more than one threads to hold a rea
 ## Spin lock
 Implementation of mutual exchange through usage of std atomic variable and by using busy wait
 
+```
+#include <ev_spin_lock.h>
+```
 ### spin_lock_p_type create_spin_lock(ev_rwlock_type s);
 	DESCRIPTION:
 		Allocates and initializes a new spin-lock artifact
@@ -153,6 +158,10 @@ with a special access pattern The authors provide a complex and unintuitive proo
 correctness of their algorithm
 
 typedef atomic_uintptr_t ev_mcs_lock_type;
+
+```
+#include <ev_mcs_lock.h>
+```
 
 ### void mcs_init(ev_mcs_lock_type *p);
 	DESCRIPTION:
