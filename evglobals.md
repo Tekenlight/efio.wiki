@@ -1,5 +1,9 @@
 ### evglobals
 
+```
+#include <ev_globals.h>
+```
+
 
 ### void ev_init_globals()
 
