@@ -79,4 +79,4 @@ ERROR:
 
 ```
 
-### void enqueue_task_function(thread_pool_type, task_func_with_return_t, <br/>                                task_argument_type, void * ref_data,  notify_task_completion_t);
+### void enqueue_task_function(thread_pool_type, task_func_with_return_t, <br/> task_argument_type, void * ref_data,  notify_task_completion_t);
