@@ -252,8 +252,7 @@ Return:
     none
 ```
 
-### void set_prefix_len(size_t bytes);
-### void set_suffix_len(size_t bytes);
+### void set_prefix_len(size_t bytes);<br/>void set_suffix_len(size_t bytes);
 ```
 Used to set prefix and siffix lengths
 Used in chuncked stream encoding of HTTP Request and HTTP response
