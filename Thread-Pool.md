@@ -65,7 +65,7 @@ Two types of tasks can be submitted to thread pool
 
 ### void enqueue_task(thread_pool_type, task_func_type, task_argument_type);
 ```
-Pushes the task to the thread_pool queue.
+Pushes a type1 task to the thread_pool queue.
 
 Paraters:
     thread_pool: thread_pool_type
@@ -80,3 +80,20 @@ ERROR:
 ```
 
 ### void enqueue_task_function(thread_pool_type, task_func_with_return_t, <br/> task_argument_type, void * ref_data,  notify_task_completion_t);
+```
+Pushes a type2 task to the queue. The task function will return upon completion and the notification function
+will be invoked with return value of the task function and ref_data as arguments.
+
+Paraters:
+    threa_pool: thread_pool_type
+    task_func: task_func_with_return_t
+    arg: task_argument_type
+    ref_data: void*
+    notification_func: notify_task_completion_t
+Return:
+    none
+
+ERROR:
+    TBD: Backlog
+```
+
