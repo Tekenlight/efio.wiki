@@ -11,14 +11,15 @@ Inclusion of thread_pool.h exposes the following typedefs
 
 typedef struct thread_pool_s thread_pool_s_type;
 typedef struct thread_pool_s *thread_pool_type;
+typedef void * task_argument_type;
 
 ```
 
 Taks to the thread pool are submitted in the form of a function pointer to a function that performs the desired operation and a function pointer that performs the management of task complete notification.
 
 ```
-typedef void (*task_func_type)(void*);
-typedef void* (*task_func_with_return_t)(void*);
+typedef void (*task_func_type)(task_argument_type);
+typedef void* (*task_func_with_return_t)(task_argument_type);
 typedef void (*notify_task_completion_t)(void*, void*);
 ```
 
@@ -60,9 +61,22 @@ ERROR:
 ## Task management functions
 Two types of tasks can be submitted to thread pool
 1. Functions that take an argument and dont have a return, the caller should separately arrange to get results once the task is complete
-2. Functions that take an argument (void\*) and have a return (void\*), a notification function gets called upon completion and the caller can implement any return data handling in the notification function.
+2. Functions that take an argument (task_argument_type) and have a return (task_argument_type), a notification function gets called upon completion and the caller can implement any return data handling in the notification function.
 
 ### void enqueue_task(thread_pool_type, task_func_type, task_argument_type);
 ```
+Pushes the task to the thread_pool queue.
+
+Paraters:
+    thread_pool: thread_pool_type
+    task_func: task_func_type
+    arg: task_argument_type
+Return:
+    void
+
+ERROR:
+    TBD: Backlog
+
 ```
 
+### void enqueue_task_function(thread_pool_type, task_func_with_return_t, task_argument_type, void * ref_data,  notify_task_completion_t);
