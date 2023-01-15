@@ -192,3 +192,97 @@ Return:
     nex_node: void*
 ```
 
+
+## ev_buffered_stream
+C++ Class that implements the chunked memory stream
+
+Exposes chunked_memory_stream as a a std::basic_streambuf
+The user has to implement a concrete class inheriting ev_buffered_stream. Further they have to expose the stream by classes inheriting std::ios, std::istream and std::ostream for management of the buffer, as input stream and as output stream respectively.
+
+### Some of the methods that are distinct from a usual implementation of std::basic_streambuf are
+
+### The construction of std::ios , std::istream and std::ostream implementations should inialize the base class ev_buffered_stream with chunked_memory_stream \*cms
+
+### consume_all_of_max_len()
+```
+Ensures that the whole input buffer (of max_len) is consumed before the buffer is destroyed.
+
+Paraters:
+    none
+Return:
+    none
+```
+
+### virtual void get_prefix(char\* buffer, std::streamsize bytes, char \*prefix, size_t bytes_ptr);
+```
+The inheriting class can override the implementation to get an actual prefix in a chunk of multiple chunks of the stream.
+Used in chuncked stream encoding of HTTP Request and HTTP response
+
+Paraters:
+    buffer: char*
+    prefix: char*
+    ptr_bytes: size_t
+Return:
+    none
+```
+
+### virtual void get_prefix(char\* buffer, std::streamsize bytes, char \*prefix, size_t bytes_ptr);
+```
+The inheriting class can override the implementation to get an actual suffix in a chunk of multiple chunks of the stream.
+Used in chuncked stream encoding of HTTP Request and HTTP response
+
+Paraters:
+    buffer: char*
+    prefix: char*
+    ptr_bytes: size_t
+Return:
+    none
+```
+
+### size_t read_from_source(std::streamsize length);
+```
+Reads memory from source, can be overriden by the inheriting class to manage the reading process.
+Used in chuncked stream encoding of HTTP Request and HTTP response
+
+Paraters:
+    buffer: char*
+    prefix: char*
+    ptr_bytes: size_t
+Return:
+    none
+```
+
+### void set_prefix_len(size_t bytes);
+### void set_suffix_len(size_t bytes);
+```
+Used to set prefix and siffix lengths
+Used in chuncked stream encoding of HTTP Request and HTTP response
+
+Paraters:
+    length: size_t
+Return:
+    none
+```
+
+### size_t write_to_sync(char * , std::streamsize);
+```
+Writes data to output buffer (sync). Can be overriden in the inherited class
+Used in chuncked stream encoding of HTTP Request and HTTP response
+
+Paraters:
+    buffer: char*
+    size: std::streamsize
+Return:
+    size: size_t
+```
+
+### int low_readch();
+```
+Reads one character from source and moves the pointer by one char
+
+Paraters:
+    none
+Return:
+    ch: int
+```
+
