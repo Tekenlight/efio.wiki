@@ -1,1 +1,59 @@
-Page under construction
+## Description
+Implementation of a minimalist thread pool in C.
+
+Uses ev_queue a lock-free queue, for the purpose of enqueueing tasks to the thread pool.  
+The worker threads use mutexes to coordinate. Prototype implementation without mutex/lock performs poorly in terms of CPU usage due to busy wait. Since the tasks can come at any instance spread over time, it is more efficient to use the lock based implementation as against a lock free one.
+
+```
+#include <thread_pool.h>
+
+Inclusion of thread_pool.h exposes the following typedefs
+
+typedef struct thread_pool_s thread_pool_s_type;
+typedef struct thread_pool_s *thread_pool_type;
+
+```
+
+Taks to the thread pool are submitted in the form of a function pointer to a function that performs the desired operation and a function pointer that performs the management of task complete notification.
+
+```
+typedef void* (*task_func_with_return_t)(void*);
+typedef void (*notify_task_completion_t)(void*, void*);
+```
+
+## Thread pool management functions
+### thread_pool_type create_thread_pool(int num_threads);
+```
+Creates a thread pool with num_threads, with this all the worker threads will be in the state
+of waiting to perform a task
+
+Paraters:
+    num_threads: int
+Return:
+    thread_pool: thread_pool_type 
+
+ERROR:
+    upon error, return value is NULL and the global variable errno is set
+    EINVAL: invalid value of num_threads.
+
+    In case of being unable to create threads, the function aborts printing error to
+    standard ouput.
+```
+
+### int destroy_thread_pool(thread_pool_type);
+```
+Shuts down the thread_pool and frees up allocated memory. All the worker threads are stopped
+at the end of this operation.
+
+Paraters:
+	thread_pool: thread_pool_type
+Return:
+    ret : int, 0 is returned upon success and -1 in case of any error
+
+ERROR:
+    if ret is -1 the global variable errno is set to
+    EINVAL: In case the passed thread pool is not valid
+	EBUSY: In case shutdown process has already been initiated.
+```
+
+## Task management functions
