@@ -32,7 +32,7 @@ Return:
     none
 ```
 
-### void enqueue(ev_queue_type ,void * data);
+### void enqueue(ev_queue_type ,void \* data);
 ```
 Enqueues data at the tail of the datastructure
 
@@ -43,13 +43,152 @@ Return:
     none
 ```
 
-#### void * dequeue(ev_queue_type );
+#### void \* dequeue(ev_queue_type );
 ```
 Dequeues one element from the head of the datastructure
 
 Paraters:
     queue: ev_queue_type
 Return:
-    data: void *, NULL if empty
+    data: void \*, NULL if empty
+```
+
+## chunked_memory_stream
+C++ Class that implements the chunked memory stream
+
+chunked_memory_stream is a datastructure suitable for transmission of large streams of data like, video/audio buffer etc... It provides a mechanism by which the   sending side can push parts of memory stream as chunks and the receiving side can dequeue the chunks and push the data over a socket.
+
+The sending and the receiving threads can operate concurrently on the data structure without the need to synchronize their operations.
+
+### Methods
+
+### size_t push(void \* buffer, size_t bytes);
+```
+Transfers 'bytes' number of bytes to the chunked_memory_stream.
+From the memory buffer.
+The caller is expected to manage the memory for buffer.
+Returns the number of bytes transferred.
+
+Paraters:
+    buffer: void*
+    bytes: size_t
+Return:
+    bytes_transferred: size_t
+```
+
+### ssize_t copy(size_t start_pos, void \*buffer, size_t bytes);
+```
+Copies 'bytes' number of bytes from the chunked_memory_stream,
+the data is copied starting at offset '0 + start_pos'.
+If there is less data, as many bytes as there are are copied
+to the location pointed by buffer.
+The caller is expected to allocate memory to the buffer.
+
+Differences between this and pull_out are,
+This method only copies the data and leaves the source unaltered
+This method has the ability to copy from any offset location.
+
+Returns the number of bytes copied, or 0 if no data is available
+or -1 if there is any error.
+
+Paraters:
+    start_pos: size_t
+    buffer: void*
+    bytes: size_t
+Return:
+    bytes: ssize_t
+```
+
+### size_t read(void \*buffer, size_t bytes);
+```
+Copies 'bytes' number of bytes from the chunked_memory_stream,
+from the start position 0.
+If there is less data, as many bytes as there are are copied
+to the location pointed by buffer.
+The caller is expected to allocate memory to the buffer.
+
+Unlike the other version of read, this copies the data to the buffer
+and erases from the source.
+
+The index start_pos is C style, i.e. first character is at 0th
+position.
+
+Differences between this and pull_out are,
+This method only copies the data and leaves the source unaltered
+This method has the ability to copy from any offset location.
+
+Returns the number of bytes copied, or 0 if no data is available
+or -1 if there is any error.
+
+Paraters:
+    buffer: void*
+    bytes: size_t
+Return:
+    bytes: size_t
+```
+
+### size_t erase(size_t bytes);
+```
+Moves the head of the data stream to the offset 0 + bytes
+Memory holding the data is freed.
+Returns the number of bytes erased.
+
+Paraters:
+    bytes: size_t
+Return:
+    bytes: size_t
+```
+
+### void \* get_buffer();
+```
+Gets the available allocated, buffer at the head.
+This way of accessing data will help to avoid
+a memcpy
+
+Paraters:
+    none
+Return:
+    buffer: void*
+```
+
+### size_t get_buffer_len();
+```
+Gets length of the available allocated buffer at the head.
+This way of accessing data will help to avoid
+
+Paraters:
+    none
+Return:
+    none
+```
+
+### size_t get_buffer_len(void \* node);
+```
+Gets the length of the buffer of the given node.
+
+Paraters:
+    node: void*
+Return:
+    bytes: size_t
+```
+
+### void \* get_buffer(void \* node);
+```
+Gets the data buffer in the given node
+
+Paraters:
+    node: void*
+Return:
+    buffer: void*
+```
+
+### void \* get_next(void \* node);
+```
+Gets the next node in the list of nodes, given the current node
+
+Paraters:
+    node: void*
+Return:
+    nex_node: void*
 ```
 
