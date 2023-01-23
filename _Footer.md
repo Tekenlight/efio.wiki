@@ -1,1 +1,1 @@
-[../evlua](https://github.com/Tekenlight/.github/wiki/evlua)
+[../evlua](https://github.com/Tekenlight/.github/wiki/Home)
