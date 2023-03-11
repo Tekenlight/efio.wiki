@@ -29,7 +29,7 @@ typedef void (*notify_task_completion_t)(void*, void*);
 Creates a thread pool with num_threads, with this all the worker threads will be in the state
 of waiting to perform a task
 
-Paraters:
+Parameters:
     num_threads: int
 Return:
     thread_pool: thread_pool_type 
@@ -47,7 +47,7 @@ ERROR:
 Shuts down the thread_pool and frees up allocated memory. All the worker threads are stopped
 at the end of this operation.
 
-Paraters:
+Parameters:
 	thread_pool: thread_pool_type
 Return:
     ret : int, 0 is returned upon success and -1 in case of any error
@@ -67,7 +67,7 @@ Two types of tasks can be submitted to thread pool
 ```
 Pushes a type1 task to the thread_pool queue.
 
-Paraters:
+Parameters:
     thread_pool: thread_pool_type
     task_func: task_func_type
     arg: task_argument_type
@@ -84,7 +84,7 @@ ERROR:
 Pushes a type2 task to the queue. The task function will return upon completion and the notification function
 will be invoked with return value of the task function and ref_data as arguments.
 
-Paraters:
+Parameters:
     threa_pool: thread_pool_type
     task_func: task_func_with_return_t
     arg: task_argument_type

@@ -16,7 +16,7 @@ typedef void (*print_qnode_func_type)(void*);
 ```
 Creates a new ev_queue and initializes it
 
-Paraters:
+Parameters:
     none
 Return:
     queue: ev_queue_type
@@ -26,7 +26,7 @@ Return:
 ```
 Empties the queue and frees up the memory.
 
-Paraters:
+Parameters:
     queue: ev_queue_type
 Return:
     none
@@ -36,7 +36,7 @@ Return:
 ```
 Enqueues data at the tail of the datastructure
 
-Paraters:
+Parameters:
     queue: ev_queue_type
     data: void*
 Return:
@@ -47,7 +47,7 @@ Return:
 ```
 Dequeues one element from the head of the datastructure
 
-Paraters:
+Parameters:
     queue: ev_queue_type
 Return:
     data: void \*, NULL if empty
@@ -69,7 +69,7 @@ From the memory buffer.
 The caller is expected to manage the memory for buffer.
 Returns the number of bytes transferred.
 
-Paraters:
+Parameters:
     buffer: void*
     bytes: size_t
 Return:
@@ -91,7 +91,7 @@ This method has the ability to copy from any offset location.
 Returns the number of bytes copied, or 0 if no data is available
 or -1 if there is any error.
 
-Paraters:
+Parameters:
     start_pos: size_t
     buffer: void*
     bytes: size_t
@@ -120,7 +120,7 @@ This method has the ability to copy from any offset location.
 Returns the number of bytes copied, or 0 if no data is available
 or -1 if there is any error.
 
-Paraters:
+Parameters:
     buffer: void*
     bytes: size_t
 Return:
@@ -133,7 +133,7 @@ Moves the head of the data stream to the offset 0 + bytes
 Memory holding the data is freed.
 Returns the number of bytes erased.
 
-Paraters:
+Parameters:
     bytes: size_t
 Return:
     bytes: size_t
@@ -145,7 +145,7 @@ Gets the available allocated, buffer at the head.
 This way of accessing data will help to avoid
 a memcpy
 
-Paraters:
+Parameters:
     none
 Return:
     buffer: void*
@@ -156,7 +156,7 @@ Return:
 Gets length of the available allocated buffer at the head.
 This way of accessing data will help to avoid
 
-Paraters:
+Parameters:
     none
 Return:
     none
@@ -166,7 +166,7 @@ Return:
 ```
 Gets the length of the buffer of the given node.
 
-Paraters:
+Parameters:
     node: void*
 Return:
     bytes: size_t
@@ -176,7 +176,7 @@ Return:
 ```
 Gets the data buffer in the given node
 
-Paraters:
+Parameters:
     node: void*
 Return:
     buffer: void*
@@ -186,7 +186,7 @@ Return:
 ```
 Gets the next node in the list of nodes, given the current node
 
-Paraters:
+Parameters:
     node: void*
 Return:
     nex_node: void*
@@ -207,7 +207,7 @@ The user has to implement a concrete class inheriting ev_buffered_stream. Furthe
 ```
 Ensures that the whole input buffer (of max_len) is consumed before the buffer is destroyed.
 
-Paraters:
+Parameters:
     none
 Return:
     none
@@ -218,7 +218,7 @@ Return:
 The inheriting class can override the implementation to get an actual prefix in a chunk of multiple chunks of the stream.
 Used in chuncked stream encoding of HTTP Request and HTTP response
 
-Paraters:
+Parameters:
     buffer: char*
     prefix: char*
     ptr_bytes: size_t
@@ -231,7 +231,7 @@ Return:
 The inheriting class can override the implementation to get an actual suffix in a chunk of multiple chunks of the stream.
 Used in chuncked stream encoding of HTTP Request and HTTP response
 
-Paraters:
+Parameters:
     buffer: char*
     prefix: char*
     ptr_bytes: size_t
@@ -244,7 +244,7 @@ Return:
 Reads memory from source, can be overriden by the inheriting class to manage the reading process.
 Used in chuncked stream encoding of HTTP Request and HTTP response
 
-Paraters:
+Parameters:
     buffer: char*
     prefix: char*
     ptr_bytes: size_t
@@ -257,7 +257,7 @@ Return:
 Used to set prefix and siffix lengths
 Used in chuncked stream encoding of HTTP Request and HTTP response
 
-Paraters:
+Parameters:
     length: size_t
 Return:
     none
@@ -268,7 +268,7 @@ Return:
 Writes data to output buffer (sync). Can be overriden in the inherited class
 Used in chuncked stream encoding of HTTP Request and HTTP response
 
-Paraters:
+Parameters:
     buffer: char*
     size: std::streamsize
 Return:
@@ -279,7 +279,7 @@ Return:
 ```
 Reads one character from source and moves the pointer by one char
 
-Paraters:
+Parameters:
     none
 Return:
     ch: int
