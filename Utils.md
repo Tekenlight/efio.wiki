@@ -113,13 +113,13 @@ Can be refactored in the future as a separate library along with many such utili
         Memory needed for the returned binary data is allocated within and the calling functions are
         expected to free the memory.
     PARAMETERS:
-        void * data          : input buffer, data to be compressed
-        size_t in_size      : size of the input data
+        void * data        : input buffer, data to be compressed
+        size_t in_size     : size of the input data
         void ** out_ptr    : pointer to to be allocated pointer where the compressed data will be written
         size_t * out_len   : pointer to variable of type size_t where the length of the output
                                 buffer will be written
     RETURN:
-        int ret               : Z_OK (0) in case of successful compression, error value otherwise
+        int ret            : Z_OK (0) in case of successful compression, error value otherwise
 ```
 
 ### int uncompress\_inp\_buf(void *in, size\_t in\_size, void **out\_ptr, size\_t* out\_len)
@@ -129,13 +129,13 @@ Can be refactored in the future as a separate library along with many such utili
         Memory needed for the returned binary data is allocated within and the calling functions are
         expected to free the memory.
     PARAMETERS:
-        void * data          : input compressed data
-        size_t in_size      : size of the input data
+        void * data        : input compressed data
+        size_t in_size     : size of the input data
         void ** out_ptr    : pointer to to be allocated pointer where the decompressed data will be written
         size_t * out_len   : pointer to variable of type size_t where the length of the output
                                 buffer will be written
     RETURN:
-        int ret               : Z_OK (0) in case of successful compression, error value otherwise
+        int ret            : Z_OK (0) in case of successful compression, error value otherwise
 ```
 
 
@@ -144,10 +144,10 @@ Can be refactored in the future as a separate library along with many such utili
     DESCRIPTION:
         Returns the string discription of the given error
     PARAMETERS:
-        int ret               : integer value returned by either of compress or uncompress functions above
+        int ret            : integer value returned by either of compress or uncompress functions above
 
     RETURN:
-        const char *         : Descripton of the error message
+        const char *       : Descripton of the error message
 ```
 
 
